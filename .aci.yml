@@ -1,0 +1,57 @@
+version: "1.5"
+stages:
+  - docker_build
+
+#dlrover_controller_docker_build_x86:
+#  stage: docker_build
+#  id: build_image
+#  component: docker-image-build
+#  inputs:
+#    imageName: acs-reg.alipay.com/acloud/dlrover-manager-controller # 镜像名称
+#    imageTag: ${{pipeline.currentTimestamp}}_${{vcs.commitShortSha}} # 镜像 tag
+#    dockerfile: ./go/elasticjob/Dockerfile # dockerfile 路径
+#    buildArgs: APP_NAME=dlrover-controller,LINKE_ITERATION_ID=${{parameters.linkeIterationId}},YUNYOU_ENV=SIT,TIMESTAMP=${{pipeline.currentTimestamp}},YUYAN_STATIC_ASSETS_URL=${{jobs.frontend_assets.outputs.staticResourcesUrl}}
+#    contextDir: ./go/elasticjob # docker build 的 context 目录，不传默认为 ./
+#    registry: acs-reg.alipay.com # 镜像 registry 地址 (当前需要指定，后续直接通过 imageName 解析，不需要指定，改造中)
+#    beforeScript: null # 前置脚本，按需传递
+#    beforeScriptImage: null  # 指定前置脚本运行环境镜像，beforeScript 不为空时需要传值
+#    afterScript: null # 后置脚本，按需传递
+#    afterScriptImage: null  # 指定后置脚本运行环境镜像，afterScript 不为空时需要传值
+#    timeoutInSec: 1800 # 构建任务执行超时时间，单位(秒)
+#    cacheStrategy: never
+#
+#dlrover_master_docker_build_x86:
+#  stage: docker_build
+#  id: master_build_image
+#  component: docker-image-build
+#  inputs:
+#    imageName: acs-reg.alipay.com/acloud/dlrover-master # 镜像名称
+#    imageTag: ${{pipeline.currentTimestamp}}_${{vcs.commitShortSha}} # 镜像 tag
+#    dockerfile: ./docker/master.dockerfile # dockerfile 路径
+#    buildArgs: APP_NAME=dlrover-master,LINKE_ITERATION_ID=${{parameters.linkeIterationId}},YUNYOU_ENV=SIT,TIMESTAMP=${{pipeline.currentTimestamp}},YUYAN_STATIC_ASSETS_URL=${{jobs.frontend_assets.outputs.staticResourcesUrl}}
+#    contextDir: ./ # docker build 的 context 目录，不传默认为 ./
+#    registry: acs-reg.alipay.com # 镜像 registry 地址 (当前需要指定，后续直接通过 imageName 解析，不需要指定，改造中)
+#    beforeScript: null # 前置脚本，按需传递
+#    beforeScriptImage: null  # 指定前置脚本运行环境镜像，beforeScript 不为空时需要传值
+#    afterScript: null # 后置脚本，按需传递
+#    afterScriptImage: null  # 指定后置脚本运行环境镜像，afterScript 不为空时需要传值
+#    timeoutInSec: 1800 # 构建任务执行超时时间，单位(秒)
+#    cacheStrategy: never
+
+dlrover_controller_docker_build_arm64:
+  stage: docker_build
+  id: build_image
+  component: docker-image-build
+  inputs:
+    imageName: acs-reg.alipay.com/acloud/dlrover-manager-controller # 镜像名称
+    imageTag: ${{pipeline.currentTimestamp}}_${{vcs.commitShortSha}}_arm64 # 镜像 tag
+    dockerfile: ./go/elasticjob/Dockerfile_aarch64 # dockerfile 路径
+    buildArgs: APP_NAME=dlrover-controller,LINKE_ITERATION_ID=${{parameters.linkeIterationId}},YUNYOU_ENV=SIT,TIMESTAMP=${{pipeline.currentTimestamp}},YUYAN_STATIC_ASSETS_URL=${{jobs.frontend_assets.outputs.staticResourcesUrl}}
+    contextDir: ./go/elasticjob # docker build 的 context 目录，不传默认为 ./
+    registry: acs-reg.alipay.com # 镜像 registry 地址 (当前需要指定，后续直接通过 imageName 解析，不需要指定，改造中)
+    beforeScript: null # 前置脚本，按需传递
+    beforeScriptImage: null  # 指定前置脚本运行环境镜像，beforeScript 不为空时需要传值
+    afterScript: null # 后置脚本，按需传递
+    afterScriptImage: null  # 指定后置脚本运行环境镜像，afterScript 不为空时需要传值
+    timeoutInSec: 1800 # 构建任务执行超时时间，单位(秒)
+    cacheStrategy: never
